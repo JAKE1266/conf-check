@@ -1,0 +1,20 @@
+{
+  "name": "conf-check",
+  "version": "0.1.0",
+  "description": "零依赖的多格式配置检查器:YAML / TOML / JSON / .env / INI 统一解析,校验、按路径取值、跨格式语义对比、配置体检",
+  "type": "module",
+  "bin": { "conf-check": "./cli.js" },
+  "exports": {
+    ".": "./lib/formats.js",
+    "./yaml": "./lib/yaml.js",
+    "./structure": "./lib/structure.js"
+  },
+  "files": ["cli.js", "lib/"],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "keywords": ["yaml", "toml", "json", "config", "cli", "lint", "diff", "zero-dependencies"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/JAKE1266/conf-check.git" }
+}
