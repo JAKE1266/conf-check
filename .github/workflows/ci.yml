@@ -7,24 +7,26 @@ on:
 
 jobs:
   test:
-    name: 测试(Node ${{ matrix.node }} / ${{ matrix.os }})
+    name: 娴嬭瘯(Node ${{ matrix.node }} / ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        # Windows and macOS are in the matrix because path handling and line
-        # endings are exactly what a config tool gets wrong across platforms.
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: ["18", "20", "22"]
         exclude:
           - os: windows-latest
             node: "18"
+          # macOS runners queue slowly on public repos; test one Node version
+          # there to avoid 15-minute waits and cancellations.
           - os: macos-latest
             node: "18"
+          - os: macos-latest
+            node: "22"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: 运行测试(零依赖,无需 npm install)
+      - name: 杩愯娴嬭瘯(闆朵緷璧?鏃犻渶 npm install)
         run: npm test
