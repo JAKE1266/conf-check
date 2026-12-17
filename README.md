@@ -19,6 +19,27 @@
 
 零第三方运行时依赖,`node cli.js` 直接跑。
 
+## 为什么不直接用现成的
+
+每个格式都有成熟工具:`yamllint`、`taplo`、`jq`、`dotenv-linter`。但它们各自为政——
+**没有一个工具能读多种格式,更没有一个能做跨格式对比**。
+
+| 需求 | yamllint | taplo | jq | dotenv-linter | **conf-check** |
+|---|---|---|---|---|---|
+| YAML 校验 | ✅ | | | | ✅ |
+| TOML 校验 | | ✅ | | | ✅ |
+| JSON 校验 | | | ✅ | | ✅ |
+| `.env` 校验 | | | | ✅ | ✅ |
+| 一条命令校验多格式 | | | | | ✅ |
+| 跨格式语义 diff | | | | | ✅ |
+| 按路径取值 | | | ✅ | | ✅ |
+| 明文密钥/内嵌密码体检 | | | | | ✅ |
+| 零依赖(无需 pip/npm 安装) | ✅ | | ✅ | ✅ | ✅ |
+
+如果你只处理一种格式,用对应工具没问题。`conf-check` 面向的是**同时维护多种配置**的场景:
+`docker-compose.yml`、`pyproject.toml`、`package.json`、`.env` 混在一个仓库里,想知道它们之间
+是否一致、有没有漂移。
+
 ## 快速开始
 
 ```bash
@@ -30,6 +51,31 @@ node cli.js --help
 npm install -g .
 conf-check check config.yaml
 ```
+
+## 一个真实场景
+
+你的仓库里同时有 `config/dev.yaml` 和 `config/prod.toml`,两个环境配置格式不同。
+上线前想知道 prod 相对 dev 到底改了什么:
+
+```bash
+$ conf-check diff config/dev.yaml config/prod.toml
+~ server.port: 8080 -> 9090
+~ database.pool.max: 20 -> 50
+- debug: true
++ cache: {"ttl": 300, "driver": "redis"}
+
+2 处修改, 1 处新增, 1 处删除
+```
+
+再确认 prod 配置没有把密钥明文写进去:
+
+```bash
+$ conf-check lint config/prod.toml
+! [secret-inline] config/prod.toml:database.api_key
+   敏感字段含较长明文值,建议改用环境变量
+```
+
+这两个动作合起来,就是「配置发布前检查」。
 
 ## 命令
 
