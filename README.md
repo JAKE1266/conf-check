@@ -1,3 +1,4 @@
+> **宸插苟鍏?[devkit](https://github.com/JAKE1266/devkit)锛岃浣跨敤 `devkit config`** 鈥?鏈粨搴撲繚鐣欎负鍘嗗彶鍙傝€冦€俙n
 # conf-check
 
 > 零依赖的多格式配置检查器 —— **YAML / TOML / JSON / .env / INI 统一解析**,校验、按路径取值、跨格式语义对比、配置体检。
