@@ -1,5 +1,12 @@
 # conf-check
 
+> **About** — Zero-dependency CLI that validates **YAML, TOML, JSON/JSONC, .env and INI** and diffs **two files of different formats** semantically (`conf-check diff dev.yaml prod.toml`). Node ≥ 18, no npm install needed. Also bundled as `devkit config`.
+>
+> ```bash
+> git clone https://github.com/JAKE1266/conf-check.git && cd conf-check
+> node cli.js diff config/dev.yaml config/prod.toml
+> ```
+
 > **已并入 [devkit](https://github.com/JAKE1266/devkit)，请使用 `devkit config`** — 本仓库保留为历史参考。
 > **Merged into [devkit](https://github.com/JAKE1266/devkit)** — use `devkit config` (zero-dependency Node.js CLI).
 
