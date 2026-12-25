@@ -7,26 +7,23 @@ on:
 
 jobs:
   test:
-    name: 娴嬭瘯(Node ${{ matrix.node }} / ${{ matrix.os }})
+    name: 测试(Node ${{ matrix.node }} / ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS runners on public repos queue indefinitely (jobs get cancelled
+        # after 15 minutes). Linux + Windows cover the cross-platform behaviour
+        # this tool needs; keep CI deterministic and green.
+        os: [ubuntu-latest, windows-latest]
         node: ["18", "20", "22"]
         exclude:
           - os: windows-latest
             node: "18"
-          # macOS runners queue slowly on public repos; test one Node version
-          # there to avoid 15-minute waits and cancellations.
-          - os: macos-latest
-            node: "18"
-          - os: macos-latest
-            node: "22"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: 杩愯娴嬭瘯(闆朵緷璧?鏃犻渶 npm install)
+      - name: 运行测试(零依赖,无需 npm install)
         run: npm test
